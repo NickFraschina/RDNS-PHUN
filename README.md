@@ -32,11 +32,11 @@ In this project of my home-lab I’ve built one of the most classic, but I think
 
 As a reverence diagram I like the one of HTB academy, that also explain the concept and workflow of DNS query very well.
 
-!image.png
+<img width="830" height="385" alt="image" src="https://github.com/user-attachments/assets/ac6a20fb-7501-4224-be98-df2c3a7f441e" />
 
 After this lab the diagram would look more something like this.
 
-!DNS-Recursive-Iterative-Lookup-Diagram-216206085.jpg
+<img width="2443" height="795" alt="DNS-Recursive-Iterative-Lookup-Diagram-216206085" src="https://github.com/user-attachments/assets/463e1146-12a2-40f3-8ac5-e0d4422e1bec" />
 
 Where the recursive DNS Server is Pi-Hole + Unbound.
 
@@ -72,7 +72,7 @@ Once installed I already had the first problem, if I tried to open it from the O
 
 The problem was coming, from the fact that rpi-manager is running on the old X11 display protocol and Omarchy is using Wayland.
 
-!screenshot-2026-11-18_17-24-28-ghostty.png
+<img width="997" height="363" alt="screenshot-2026-11-18_17-24-28-ghostty" src="https://github.com/user-attachments/assets/0100344c-9092-4771-9fdb-24e354ebe915" />
 
 I debugged using Claude. Then afterwards I’ve returned on it and looked back at the problem. This is not inherent to the Pi-hole / Unbound project. You can skip to 5.2 if you want.
 
@@ -171,11 +171,11 @@ ssh-keygen -t ed25519
 
 Find it under *~/.ssh/id_ed25519.pub* then copy the content it in to the rpi-manager. Be sure to copy the whole key including the first part that tells what kind of key it is in my case was ssh-ed25512 KEY. You also have to set a password for the ssh key, don’t confuse it with the user one.
 
-!screenshot-2026-11-19_20-22-13-rpi-imager.png
+<img width="876" height="251" alt="screenshot-2026-11-19_20-22-13-rpi-imager" src="https://github.com/user-attachments/assets/1d803fb4-9f3c-4b6b-be0d-7c2201492554" />
 
 Turn off Raspberry Pi Connect
 
-I personally connected it via Ethernet but Wi-Fi work as well
+Do not use Wi-Fi, as the password will be stored automatically on the device for auto-reconnecting to it.
 
 ### 5.3 Network configuration
 
@@ -188,7 +188,7 @@ There is 2 way to do that:
 
 I personally used the DHCP reservation, as 192.168.1.100
 
-!screenshot-2026-11-19_21-10-13-brave-browser.png
+<img width="1563" height="709" alt="screenshot-2026-11-19_21-10-13-brave-browser" src="https://github.com/user-attachments/assets/9ee78847-cb81-4006-bfe9-5bf81dd43bcc" />
 
 To find the IP and MAC address of the Pi hole I can also run an nmap command
 
@@ -196,7 +196,7 @@ To find the IP and MAC address of the Pi hole I can also run an nmap command
 sudo nmap -sn 192.168.1.0/24
 ```
 
-!image.png
+<img width="478" height="148" alt="image 1" src="https://github.com/user-attachments/assets/a81ca099-a3e5-432a-9075-62015365c03b" />
 
 ### 5.4 Pi-hole installation and basic config
 
@@ -212,28 +212,28 @@ I’ve then had a quick look in to it to be sure I’ve installed something safe
 grep -o 'https://[^ "]*' pihole-install.sh | sort -u
 ```
 
-!image.png
+<img width="865" height="490" alt="image 2" src="https://github.com/user-attachments/assets/050a8b9b-27bb-49c1-bf8e-4896834ecf12" />
 
-It is just a safe habit I’ve learned while studying Bash
+It is just a safe habit I’ve learned while studying the basics of Bash
 
 Once installed I wanted to add some additional blocking lists other than the included one with the installation from Steve Black
 
-Asking Claude and looking around on forums the most advised where a combo of 2 block lists from Hagezi
+Looking around on forums the most advised where a combo of 2 block lists from Hagezi
 
 1. **Multi-PRO**  - “Cleans up the internet and protects your privacy. Blocks ads, trackers, metrics, telemetry, phishing, malware, scams, fakes, cryptojacking, and other junk.”
 2. **Threat Intelligence Feeds** - “This block list targets malware, cryptojacking, scams, spam, and phishing. It blocks domains known for spreading malware, running phishing attacks, and hosting command-and-control servers.”
 
 For Pi-hole the type of list that I needed is the Adblock 
 
-!screenshot-2026-11-18_23-17-20-brave-browser.png
+<img width="560" height="129" alt="screenshot-2026-11-18_23-17-20-brave-browser" src="https://github.com/user-attachments/assets/f51b6632-20cf-4e90-94b1-f868c5ef7543" />
 
 I was curious about the difference, it’s just a difference of syntax that depend on the DNS software that is used.
 
 Here you can see a screenshot of my dashboard after 24 Hours of using Pi-Hole as a DNS :
 
-!image.png
+<img width="1269" height="709" alt="image 3" src="https://github.com/user-attachments/assets/2211d2fb-7433-4c7e-8904-7796b6c94aa9" />
 
-!image.png
+<img width="1007" height="838" alt="image 4" src="https://github.com/user-attachments/assets/323534e6-2693-46c4-90a4-ccf783141963" />
 
 ### 5.5 Client configuration
 
@@ -241,9 +241,9 @@ After the installation of p-hole I will also have to change the DNS server of th
 
 As this is not possible with my ISP’s sloppy router, I will set up the DNS directly on my Omarchy-PC
 
-!image.png
+<img width="1226" height="463" alt="image 5" src="https://github.com/user-attachments/assets/317f946d-455e-45c1-bb46-8d26a43521d9" />
 
-Now all the DNS queries will go trough the Pi-Hole, but my ISP will still do the job of the recursive server. And I don’t want that, as the objective is to have more privacy when surfing internet.
+Now all the DNS queries of my machine will go trough the Pi-Hole, but my ISP will still do the job of the recursive server. And I don’t want that, as the objective is to have more privacy when surfing the web.
 
 ### 5.6 Unbound configuration
 
@@ -354,8 +354,6 @@ This part tells Unbound that all the listed addresses are private IPs. So it doe
 | DNSSEC hardening options enabled | harden-glue to avoid DNS chache poisoning. 
 harden-dns-sec stripped to avoid signature-stripping downgrade attacks. |
 | Privacy level chosen: 0 | Only my own devices use the Pi-hole, and full query logs are needed to analyse DNS traffic. If other household members use it, the level should be reconsidered, because level 0 exposes every site they visit to the admin. |
-
-!image.png
 
 ---
 
